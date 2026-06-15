@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-people me-2"></i>Students</h2>
+    {% if request.user.profile.role == 'Admin' %}
+    <a href="{% url 'student_create' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus-fill me-1"></i> Add Student
+    </a>
+    {% endif %}
+</div>
+
+<!-- Search & Filter -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Search</label>
+                <input type="text" name="search" class="form-control" placeholder="Name or Roll Number..." value="{{ request.GET.search }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Course</label>
+                <select name="course" class="form-select">
+                    <option value="">All Courses</option>
+                    {% for course in courses %}
+                    <option value="{{ course.id }}" {% if request.GET.course == course.id|stringformat:"d" %}selected{% endif %}>{{ course.course_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Semester</label>
+                <select name="semester" class="form-select">
+                    <option value="">All Semesters</option>
+                    {% for i in "12345678" %}
+                    <option value="{{ i }}" {% if request.GET.semester == i %}selected{% endif %}>Semester {{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search me-1"></i>Filter</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Students Table -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Email</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><span class="fw-semibold">{{ student.roll_number }}</span></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                {% if student.profile_picture %}
+                                <img src="{{ student.profile_picture.url }}" class="rounded-circle me-2" width="32" height="32" style="object-fit:cover;">
+                                {% else %}
+                                <div class="rounded-circle bg-primary bg-opacity-10 me-2 d-flex align-items-center justify-content-center" style="width:32px;height:32px;">
+                                    <i class="bi bi-person text-primary"></i>
+                                </div>
+                                {% endif %}
+                                {{ student.name }}
+                            </div>
+                        </td>
+                        <td>{% if student.course %}{{ student.course.course_name }}{% else %}<span class="text-muted">N/A</span>{% endif %}</td>
+                        <td><span class="badge bg-primary bg-opacity-10 text-primary">Sem {{ student.semester }}</span></td>
+                        <td>{{ student.email }}</td>
+                        <td class="text-center">
+                            <a href="{% url 'student_detail' student.pk %}" class="btn btn-sm btn-outline-info me-1" title="View">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            {% if request.user.profile.role == 'Admin' %}
+                            <a href="{% url 'student_update' student.pk %}" class="btn btn-sm btn-outline-warning me-1" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm btn-outline-danger" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            <i class="bi bi-people" style="font-size: 2rem;"></i>
+                            <p class="mt-2 mb-0">No students found.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {% if students.has_other_pages %}
+    <div class="card-footer bg-white border-0">
+        <nav>
+            <ul class="pagination justify-content-center mb-0">
+                {% if students.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ students.previous_page_number }}&search={{ request.GET.search }}&course={{ request.GET.course }}&semester={{ request.GET.semester }}">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in students.paginator.page_range %}
+                <li class="page-item {% if students.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}&search={{ request.GET.search }}&course={{ request.GET.course }}&semester={{ request.GET.semester }}">{{ num }}</a>
+                </li>
+                {% endfor %}
+
+                {% if students.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ students.next_page_number }}&search={{ request.GET.search }}&course={{ request.GET.course }}&semester={{ request.GET.semester }}">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

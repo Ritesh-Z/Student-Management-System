@@ -1,0 +1,11 @@
+subject_name,subject_code,course_code,semester,teacher_id
+Data Structures,CS201,CE,3,T001
+Database Management,CS301,CE,4,T002
+Operating Systems,CS202,CE,3,T003
+Computer Networks,CS302,CE,4,T004
+Web Development,IT201,IT,3,T001
+Software Engineering,IT301,IT,4,T002
+Machine Learning,AI201,AIDS,3,T003
+Deep Learning,AI301,AIDS,4,T004
+Digital Electronics,EC201,EXTC,3,T004
+Signal Processing,EC301,EXTC,4,T003

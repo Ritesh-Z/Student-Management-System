@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2"></i>Teacher Dashboard</h2>
+    <span class="badge bg-success fs-6">Teacher</span>
+</div>
+
+<!-- Welcome Card -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center">
+            <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3">
+                <i class="bi bi-person-badge-fill text-success" style="font-size: 2rem;"></i>
+            </div>
+            <div>
+                <h4 class="mb-1">Welcome, {{ request.user.get_full_name|default:request.user.username }}!</h4>
+                {% if teacher %}
+                    <p class="text-muted mb-0">Teacher ID: {{ teacher.teacher_id }} | {{ teacher.qualification }}</p>
+                {% else %}
+                    <p class="text-muted mb-0">Your account is not linked to a teacher profile yet. Please contact the administrator.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <a href="{% url 'take_attendance' %}" class="text-decoration-none">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-body text-center p-4">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3 d-inline-block mb-3">
+                        <i class="bi bi-calendar-check-fill text-primary" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5>Take Attendance</h5>
+                    <p class="text-muted small mb-0">Mark student attendance for your subjects</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{% url 'add_marks' %}" class="text-decoration-none">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-body text-center p-4">
+                    <div class="rounded-circle bg-warning bg-opacity-10 p-3 d-inline-block mb-3">
+                        <i class="bi bi-pencil-square text-warning" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5>Add Marks</h5>
+                    <p class="text-muted small mb-0">Enter marks and grades for students</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{% url 'attendance_report' %}" class="text-decoration-none">
+            <div class="card border-0 shadow-sm h-100 hover-lift">
+                <div class="card-body text-center p-4">
+                    <div class="rounded-circle bg-info bg-opacity-10 p-3 d-inline-block mb-3">
+                        <i class="bi bi-file-earmark-bar-graph text-info" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5>View Reports</h5>
+                    <p class="text-muted small mb-0">View attendance and marks reports</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Assigned Subjects -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white border-0 py-3">
+        <h5 class="card-title mb-0"><i class="bi bi-journal-text me-2 text-primary"></i>My Assigned Subjects</h5>
+    </div>
+    <div class="card-body">
+        {% if assigned_subjects %}
+            <div class="row g-3">
+                {% for subject in assigned_subjects %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="fw-bold text-primary mb-2">{{ subject.subject_name }}</h6>
+                            <p class="mb-1 small"><i class="bi bi-hash me-1"></i>{{ subject.subject_code }}</p>
+                            <p class="mb-1 small"><i class="bi bi-book me-1"></i>{{ subject.course.course_name }}</p>
+                            <p class="mb-0 small"><i class="bi bi-mortarboard me-1"></i>Semester {{ subject.semester }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <i class="bi bi-journal-x text-muted" style="font-size: 3rem;"></i>
+                <p class="text-muted mt-2">No subjects assigned yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}My Results{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-graph-up me-2"></i>My Results</h2>
+    {% if student %}
+    <a href="{% url 'generate_report_pdf' student.id %}" class="btn btn-danger">
+        <i class="bi bi-file-earmark-pdf me-1"></i>Download Report Card
+    </a>
+    {% endif %}
+</div>
+
+{% if student %}
+<!-- Student Info -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3"><strong>Name:</strong> {{ student.name }}</div>
+            <div class="col-md-3"><strong>Roll No:</strong> {{ student.roll_number }}</div>
+            <div class="col-md-3"><strong>Course:</strong> {% if student.course %}{{ student.course.course_name }}{% endif %}</div>
+            <div class="col-md-3"><strong>Semester:</strong> {{ student.get_semester_display }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Table -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Subject</th>
+                        <th class="text-center">Marks</th>
+                        <th class="text-center">Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mark in marks %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ mark.subject.subject_name }} ({{ mark.subject.subject_code }})</td>
+                        <td class="text-center fw-bold">{{ mark.marks }} / 100</td>
+                        <td class="text-center">
+                            {% if mark.grade == 'A+' or mark.grade == 'A' %}
+                            <span class="badge bg-success">{{ mark.grade }}</span>
+                            {% elif mark.grade == 'B' %}
+                            <span class="badge bg-primary">{{ mark.grade }}</span>
+                            {% elif mark.grade == 'C' %}
+                            <span class="badge bg-warning text-dark">{{ mark.grade }}</span>
+                            {% elif mark.grade == 'D' %}
+                            <span class="badge text-white" style="background-color:#f97316;">{{ mark.grade }}</span>
+                            {% else %}
+                            <span class="badge bg-danger">{{ mark.grade }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No results found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                {% if marks %}
+                <tfoot>
+                    <tr class="table-primary">
+                        <td colspan="2" class="fw-bold">Total Percentage</td>
+                        <td class="text-center fw-bold" colspan="2">{{ total_percentage|floatformat:1 }}%</td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+        <i class="bi bi-exclamation-triangle text-warning" style="font-size: 3rem;"></i>
+        <p class="text-muted mt-2">Your account is not linked to a student profile. Please contact admin.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

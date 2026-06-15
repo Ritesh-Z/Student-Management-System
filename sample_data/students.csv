@@ -1,0 +1,11 @@
+student_id,roll_number,name,email,phone_number,address,date_of_birth,course_code,semester
+S001,101,Ritesh Kumar,ritesh@email.com,9876500001,Mumbai,2003-05-15,CE,3
+S002,102,Amit Sharma,amit@email.com,9876500002,Pune,2003-08-20,CE,3
+S003,103,Priya Patel,priya@email.com,9876500003,Mumbai,2003-03-10,CE,4
+S004,104,Sneha Desai,sneha@email.com,9876500004,Thane,2003-11-25,IT,3
+S005,105,Rahul Joshi,rahul@email.com,9876500005,Mumbai,2003-07-30,IT,3
+S006,106,Neha Singh,neha@email.com,9876500006,Pune,2003-01-12,IT,4
+S007,107,Rohan Gupta,rohan@email.com,9876500007,Mumbai,2003-09-05,AIDS,3
+S008,108,Ananya Iyer,ananya@email.com,9876500008,Navi Mumbai,2003-04-18,AIDS,3
+S009,109,Vikram Reddy,vikram@email.com,9876500009,Mumbai,2003-06-22,EXTC,3
+S010,110,Pooja Mehta,pooja@email.com,9876500010,Thane,2003-12-08,EXTC,4
